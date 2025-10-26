@@ -1,0 +1,20 @@
+{{- if .Values.webui.enabled1 }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "technitium.name" . }}
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: {{ .Values.ingress.class }}
+  rules:
+  - http:
+      paths:
+      - path: /{{ .Values.ingress.path }}
+        pathType: Prefix
+        backend:
+          service:
+            name: {{ include "technitium.name" . }}
+            port:
+              number: 80
+{{- end }}

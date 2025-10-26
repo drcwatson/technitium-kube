@@ -1,0 +1,13 @@
+{{ if .Values.storage.enabled }}
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: {{ include "technitium.name" . }}
+spec:
+  accessModes:
+    - {{ (.Values.storage.node).type | default "ReadWriteOnce" }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.size | default "8Gi" }}
+  storageClassName: {{ .Values.storage.storageClassName }}
+{{- end }}

@@ -1,0 +1,1 @@
+The Web PVR Manager is available on http://{{ .Values.ingress.host }}/{{ .Values.ingress.path }}/

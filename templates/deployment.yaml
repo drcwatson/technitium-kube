@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "technitium.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ template "technitium.name" $ }}
+  template:
+    metadata:
+      labels:
+        app: {{ template "technitium.name" $ }}
+    spec:
+      {{- if .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      {{- end }}
+      containers:
+      - name: {{ template "technitium.name" $ }}
+        image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+        imagePullPolicy: {{ .Values.image.pullPolicy | default "IfNotPresent" }}
+        volumeMounts:
+          - name:  {{ include "technitium.fullname" . }}
+            mountPath: /etc/dns
+      volumes:
+      - name: {{ include "technitium.fullname" . }}
+        persistentVolumeClaim:
+          claimName:  {{ include "technitium.fullname" . }}
+      affinity:
+        {{- if .Values.affinity }}
+{{ toYaml .Values.affinity | trim | indent 8 }}
+        {{- end }}
